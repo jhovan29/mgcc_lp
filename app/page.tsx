@@ -1,4 +1,5 @@
 import { Contact } from "@/components/Contact";
+import { Gallery } from "@/components/Gallery";
 import { GospelCarousel } from "@/components/GospelCarousel";
 import { Hero } from "@/components/Hero";
 import { Hope } from "@/components/Hope";
@@ -11,7 +12,8 @@ export default function HomePage() {
     <main>
       <Hero />
       <Welcome />
-      {/* <News /> */}
+      <Gallery />
+      <News />
       <GospelCarousel />
       <Hope />
       <Summary />

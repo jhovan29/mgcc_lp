@@ -94,13 +94,16 @@ h1, h2, h3 {
   left: 0;
   right: 0;
   z-index: 100;
-  transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+  background: rgba(255, 252, 247, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 .site-header.is-scrolled {
-  background: rgba(250, 246, 240, 0.92);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 var(--color-shadow);
+  background: rgba(255, 252, 247, 0.96);
+  box-shadow: 0 4px 24px var(--color-shadow);
+  border-bottom-color: var(--color-cream-dark);
 }
 
 .nav {
@@ -225,16 +228,18 @@ h1, h2, h3 {
   box-shadow: 0 8px 24px var(--color-shadow);
 }
 
-.btn--ghost {
-  background: transparent;
-  color: var(--color-cream);
-  border-color: rgba(255, 253, 249, 0.5);
+.btn--outline {
+  background: var(--color-warm-white);
+  color: var(--color-brown);
+  border-color: var(--color-gold-light);
 }
 
-.btn--ghost:hover {
-  background: rgba(255, 253, 249, 0.15);
-  color: var(--color-warm-white);
-  border-color: var(--color-warm-white);
+.btn--outline:hover {
+  background: var(--color-cream);
+  border-color: var(--color-gold);
+  color: var(--color-brown);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--color-shadow);
 }
 
 .btn--full {
@@ -244,86 +249,116 @@ h1, h2, h3 {
 /* ── Hero ── */
 .hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: calc(var(--header-h) + 2rem) 1.5rem 4rem;
+  padding: calc(var(--header-h) + 2.5rem) 0 clamp(3rem, 8vw, 5rem);
   background:
-    linear-gradient(160deg, rgba(61, 46, 36, 0.75) 0%, rgba(61, 46, 36, 0.45) 50%, rgba(184, 107, 74, 0.35) 100%),
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a35a' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(135deg, #5c4a3d 0%, #8b6f52 40%, #c4a35a 100%);
-  color: var(--color-cream);
+    radial-gradient(ellipse 90% 70% at 10% 0%, rgba(220, 201, 154, 0.35), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 100% 20%, rgba(196, 114, 82, 0.12), transparent 50%),
+    linear-gradient(180deg, var(--color-warm-white) 0%, var(--color-cream) 100%);
   overflow: hidden;
 }
 
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(196, 163, 90, 0.25), transparent 70%);
-  pointer-events: none;
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
 }
 
 .hero__content {
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
+  text-align: left;
 }
 
 .hero__eyebrow {
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-gold-light);
+  color: var(--color-gold-dark);
   margin-bottom: 1rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 7vw, 4.5rem);
-  color: var(--color-warm-white);
-  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+  color: var(--color-brown);
+  margin-bottom: 1rem;
   font-weight: 700;
 }
 
 .hero__tagline {
-  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
-  color: rgba(250, 246, 240, 0.9);
-  max-width: 540px;
-  margin-inline: auto;
-  margin-bottom: 2.5rem;
-  font-weight: 300;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: var(--color-brown-soft);
+  max-width: 520px;
+  margin-bottom: 1.75rem;
+  font-weight: 400;
   line-height: 1.7;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
+  gap: 0.85rem;
 }
 
-.hero__scroll {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--color-gold-light);
+.hero__hint {
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--color-brown-muted);
+}
+
+.hero__hint code {
   font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  animation: bounce 2.5s ease-in-out infinite;
+  background: var(--color-cream-dark);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
+.hero__mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 0.75rem;
+}
+
+.hero__photo {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-cream-dark);
+  box-shadow: 0 12px 32px var(--color-shadow);
+  margin: 0;
+  background: var(--color-cream-dark);
+}
+
+.hero__photo--a {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.hero__photo--b,
+.hero__photo--c,
+.hero__photo--d {
+  aspect-ratio: 4 / 3;
+}
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero__photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-warm-white);
+  background: linear-gradient(transparent, rgba(53, 40, 32, 0.75));
 }
 
 /* ── Sections ── */
@@ -501,45 +536,64 @@ h1, h2, h3 {
   letter-spacing: 0.02em;
 }
 
-/* ── What We Believe / Carousel ── */
-.section--believe {
-  background: linear-gradient(165deg, #2e221a 0%, var(--color-brown) 45%, #4a3828 100%);
-  color: var(--color-cream);
-  padding: clamp(4rem, 10vw, 6rem) 0;
-  position: relative;
-  overflow: hidden;
+/* ── Gallery ── */
+.section--gallery {
+  background: var(--color-warm-white);
+  border-top: 1px solid var(--color-cream-dark);
 }
 
-.section--believe::after {
-  content: "";
-  position: absolute;
-  bottom: -20%;
-  left: -10%;
-  width: 50%;
-  height: 60%;
-  background: radial-gradient(circle, rgba(196, 149, 74, 0.12), transparent 70%);
-  pointer-events: none;
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-card {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-cream-dark);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  background: var(--color-cream);
+}
+
+.gallery-card__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-card__cap {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-brown-soft);
+  text-align: center;
+}
+
+/* ── What We Believe / Carousel ── */
+.section--believe {
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-warm-white) 100%);
+  padding: clamp(4rem, 10vw, 6rem) 0;
+  border-top: 1px solid var(--color-cream-dark);
 }
 
 .believe-header {
   text-align: center;
   max-width: 680px;
   margin-inline: auto;
-  margin-bottom: 2.5rem;
-  position: relative;
-  z-index: 1;
+  margin-bottom: 2rem;
 }
 
 .believe-header h2 {
-  color: var(--color-warm-white);
   font-size: clamp(2rem, 5vw, 3rem);
   margin-bottom: 0.75rem;
 }
 
 .believe-header__lead {
-  color: rgba(248, 243, 235, 0.88);
+  color: var(--color-brown-soft);
   font-size: 1.05rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .gospel-flow {
@@ -568,13 +622,13 @@ h1, h2, h3 {
 }
 
 .gospel-flow--banner {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .gospel-flow--banner span:not(.gospel-flow__arrow) {
-  background: rgba(220, 201, 154, 0.15);
-  border-color: rgba(220, 201, 154, 0.35);
-  color: var(--color-gold-light);
+  background: var(--color-warm-white);
+  border: 1px solid var(--color-gold-light);
+  color: var(--color-brown-soft);
 }
 
 .gospel-flow--large {
@@ -591,17 +645,24 @@ h1, h2, h3 {
 /* Gospel carousel */
 .gospel-carousel {
   position: relative;
-  z-index: 1;
+}
+
+.gospel-carousel__shell {
+  background: var(--color-warm-white);
+  border: 1px solid var(--color-cream-dark);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: 0 16px 48px var(--color-shadow);
 }
 
 .gospel-carousel__viewport {
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: calc(var(--radius-lg) - 4px);
   outline: none;
 }
 
 .gospel-carousel__viewport:focus-visible {
-  box-shadow: 0 0 0 3px var(--color-gold-light);
+  box-shadow: 0 0 0 3px rgba(184, 149, 74, 0.45);
 }
 
 .gospel-carousel__track {
@@ -618,13 +679,12 @@ h1, h2, h3 {
 }
 
 .gospel-slide__card {
-  background: var(--color-warm-white);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--color-cream);
+  border-radius: calc(var(--radius-lg) - 4px);
+  padding: clamp(1.25rem, 3vw, 2rem);
   color: var(--color-brown-soft);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(220, 201, 154, 0.4);
-  max-height: min(70vh, 560px);
+  border: 1px solid var(--color-cream-dark);
+  max-height: min(65vh, 520px);
   display: flex;
   flex-direction: column;
 }
@@ -699,38 +759,47 @@ h1, h2, h3 {
 }
 
 .gospel-carousel__counter {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--color-gold-light);
+  color: var(--color-brown);
+  text-align: center;
+  line-height: 1.35;
+  padding: 0 0.5rem;
 }
 
-.gospel-carousel__dots {
+.gospel-carousel__steps {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.4rem;
+  margin-top: 0.5rem;
 }
 
-.gospel-carousel__dot {
-  width: 10px;
-  height: 10px;
+.gospel-carousel__step-btn {
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
-  border: 2px solid var(--color-gold-light);
-  background: transparent;
+  border: 2px solid var(--color-cream-dark);
+  background: var(--color-warm-white);
+  color: var(--color-brown-soft);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
   cursor: pointer;
   padding: 0;
-  transition: background var(--transition), transform var(--transition), border-color var(--transition);
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
 }
 
-.gospel-carousel__dot.is-active {
-  background: var(--color-terracotta);
-  border-color: var(--color-terracotta);
-  transform: scale(1.2);
+.gospel-carousel__step-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-brown);
 }
 
-.gospel-carousel__dot:hover {
-  border-color: var(--color-warm-white);
+.gospel-carousel__step-btn.is-active {
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  color: var(--color-cream);
+  transform: scale(1.08);
 }
 
 .carousel-btn {
@@ -738,55 +807,21 @@ h1, h2, h3 {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 2px solid rgba(220, 201, 154, 0.5);
-  background: rgba(255, 252, 247, 0.08);
-  color: var(--color-cream);
+  border: 2px solid var(--color-cream-dark);
+  background: var(--color-warm-white);
+  color: var(--color-brown);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition), color var(--transition);
 }
 
-.carousel-btn:hover:not(:disabled) {
-  background: var(--color-terracotta);
-  border-color: var(--color-terracotta);
+.carousel-btn:hover {
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  color: var(--color-cream);
   transform: scale(1.05);
-}
-
-.carousel-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.gospel-carousel__thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: center;
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(220, 201, 154, 0.2);
-}
-
-.gospel-thumb {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 0.35rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(220, 201, 154, 0.35);
-  background: transparent;
-  color: rgba(248, 243, 235, 0.75);
-  cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
-}
-
-.gospel-thumb:hover,
-.gospel-thumb.is-active {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
-  color: var(--color-brown);
 }
 
 /* ── Scripture blocks ── */
@@ -1121,12 +1156,28 @@ h1, h2, h3 {
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .gospel-slide__card {
-    max-height: min(65vh, 480px);
+  .hero__grid {
+    grid-template-columns: 1fr;
   }
 
-  .gospel-carousel__thumbs {
-    display: none;
+  .hero__content {
+    text-align: center;
+  }
+
+  .hero__tagline {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .gospel-slide__card {
+    max-height: min(60vh, 460px);
+  }
+
+  .gospel-carousel__counter {
+    font-size: 0.8rem;
   }
 
   .contact-grid {
@@ -1193,7 +1244,6 @@ h1, h2, h3 {
   }
 
   .reveal,
-  .hero__scroll,
   .gospel-carousel__track {
     animation: none;
     transition: none;
